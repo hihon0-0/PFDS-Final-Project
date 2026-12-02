@@ -5,7 +5,7 @@
 | Ngày | Thành viên | Công cụ | Dùng để làm gì | Đã kiểm chứng / chỉnh sửa như thế nào |
 |---|---|---|---|---|
 | 20/11/2026 | Hoàng Hùng Quân | Claude (Anthropic) | Sinh bản nháp đầu tiên của 3 notebook, module `src/`, README từ đề bài và dataset: đề xuất 6 câu hỏi, code làm sạch/ghép bảng, phân tích, mô hình, biểu đồ, phần kết luận | *(TODO: ghi rõ nhóm đã chạy lại, đọc hiểu, kiểm tra con số, sửa/viết lại những phần nào)* |
-| 23/11/2026 | Huỳnh Huy Hoàng | Gemini (Antigravity) | Thảo luận bản chất Nghịch lý Simpson ở Q4, gợi ý các biến kiểm soát confounder và thiết kế kiểm tra độ vững (robustness checks) cho Q3 & Q4 | Tự chạy lại toàn bộ mô hình OLS cluster-robust và bootstrap trên máy, đối chiếu khớp từng con số % với output notebook và tự viết lại nhận định |
+| 23/11/2026 | Huỳnh Huy Hoàng | Gemini (Antigravity) | Thảo luận bản chất Nghịch lý Simpson ở Q4, gợi ý biến kiểm soát confounder và thiết kế kiểm tra độ vững (robustness checks) cho Q3 & Q4 | Tự chạy lại code Q3–Q4 và các vòng lặp bootstrap trong Notebook 02 trên máy (từ bản OLS/Cluster Bootstrap ban đầu đến bản so sánh nhóm con cuối cùng), đối chiếu khớp từng con số với output và tự hoàn thiện phần nhận định |
 | 25/11/2026 | Đinh Võ Thủy Tiên | Claude | Hướng code và giải thích bootstrap, Cohen's h, Mann–Whitney | Chạy lại notebook 02 trên máy; tính tay và đối chiếu một số phần Q1, Q2 với output; tự viết phần nhận định. |
 | 29/11/2026 | Đinh Võ Thủy Tiên | Claude | Tạo mẫu canva để làm slide | Đối chiếu số liệu với code gốc, mẫu làm nền tảng để tự chỉnh sửa bố cục và câu chữ. |
 

@@ -16,7 +16,7 @@ NEUTRAL = "#9a9890"
 # Màu cố định theo thực thể – dùng lại ở mọi biểu đồ để người đọc không phải học lại
 GROUP_COLORS = {
     "Có luật công khai lương": SERIES[0],
-    "Chỉ khi được hỏi": SERIES[3],
+    "Chỉ báo lương khi ứng viên hỏi": SERIES[3],
     "Không có luật": NEUTRAL,
     "Remote": SERIES[0],
     "Tại chỗ / hybrid": SERIES[1],

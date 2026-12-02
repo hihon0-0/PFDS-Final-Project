@@ -7,8 +7,8 @@
 | Thành viên | MSSV | Câu hỏi phụ trách | Phần việc chung |
 |---|---|---|---|
 | Đinh Võ Thủy Tiên | 24120148 | Q1, Q2, Slide | Thu thập & EDA ban đầu (Notebook 01), làm slide |
-| Huỳnh Huy Hoàng | 24120181 | Q3, Q4, Slide | Kỹ nghệ dữ liệu: làm sạch & ghép bảng (nay nằm trong notebook 01), `src/data.py`, `src/viz.py`, làm slide |
-| Hoàng Hùng Quân | 23120338 | Q5, Q6 (ML) | Pipeline Học máy (Notebook 03), các hàm thống kê (nay nằm trong notebook 02) |
+| Huỳnh Huy Hoàng | 24120181 | Q3, Q4, Slide | Làm sạch & ghép bảng (Notebook 01), làm slide |
+| Hoàng Hùng Quân | 23120338 | Q5, Q6 (ML) | Pipeline Học máy (Notebook 03), các hàm thống kê (Notebook 02) |
 
 ## Bộ dữ liệu
 

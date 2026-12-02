@@ -54,7 +54,7 @@ Các phân tích công khai trên cùng dataset mà nhóm tìm thấy: 2 noteboo
 ## Cấu trúc thư mục
 
 ```
-linkedin-jobs/
+PFDS-Final-Project/
 ├── README.md
 ├── environment.yml # môi trường conda (Python + các thư viện cần cài)
 ├── LLM_USAGE.md

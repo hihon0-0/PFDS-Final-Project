@@ -6,11 +6,9 @@
 
 | Thành viên | MSSV | Câu hỏi phụ trách | Phần việc chung |
 |---|---|---|---|
-| Đinh Võ Thủy Tiên | 24120148 | Q1, Q2 | Thu thập & EDA ban đầu (Notebook 01) |
-| Huỳnh Huy Hoàng | 24120181 | Q3, Q4 | Kỹ nghệ dữ liệu: làm sạch & ghép bảng (nay nằm trong notebook 01), `src/data.py`, `src/viz.py` |
+| Đinh Võ Thủy Tiên | 24120148 | Q1, Q2, Slide | Thu thập & EDA ban đầu (Notebook 01), làm slide |
+| Huỳnh Huy Hoàng | 24120181 | Q3, Q4, Slide | Kỹ nghệ dữ liệu: làm sạch & ghép bảng (nay nằm trong notebook 01), `src/data.py`, `src/viz.py`, làm slide |
 | Hoàng Hùng Quân | 23120338 | Q5, Q6 (ML) | Pipeline Học máy (Notebook 03), các hàm thống kê (nay nằm trong notebook 02) |
-
-> Phần việc chung (thu thập dữ liệu, `src/`, notebook 01, README, slides…) cần ghi đúng người làm – giảng viên đối chiếu với lịch sử Git.
 
 ## Bộ dữ liệu
 
@@ -18,7 +16,7 @@
 - **Nguồn:** Kaggle – <https://www.kaggle.com/datasets/arshkon/linkedin-job-postings>, tác giả tài khoản `arshkon`. Dữ liệu được cào bằng bộ cào mã nguồn mở <https://github.com/ArshKA/LinkedIn-Job-Scraper>; tài khoản `@zoeyyuzou` cào thêm ~100,000 tin. Phiên bản nhóm dùng có các file đề ngày 19/08/2024.
 - **Giấy phép:** **CC BY-SA 4.0** (Creative Commons Attribution-ShareAlike 4.0) – ghi công tác giả Arsh Koneru (`arshkon`). Dữ liệu cào từ LinkedIn nên chỉ dùng cho mục đích học tập; dữ liệu gốc **không** được commit vào repo.
 - **Nội dung:** 123,849 tin tuyển dụng ở Mỹ (31 cột) với tiêu đề, công ty, địa điểm, cấp bậc, loại hợp đồng, lương (29% tin có), lượt xem/ứng tuyển. Kèm 10 bảng phụ: công ty (quy mô, ngành, số nhân viên theo thời gian), nhóm chức năng, ngành, phúc lợi, lương. Gần như toàn bộ tin được đăng trong 05–20/04/2024.
-- **Hiểu dữ liệu qua ví dụ thật:** [data/HIEU_DU_LIEU.md](data/HIEU_DU_LIEU.md). **Tra cứu từng file, từng cột:** [data/README.md](data/README.md).
+- **Chi tiết từng cột và các lỗi dữ liệu:** xem bảng từ điển dữ liệu và mục 2 trong `notebooks/01_collection_exploration.ipynb`.
 
 ### Các phân tích công khai đã có và điểm khác biệt
 Các phân tích công khai trên cùng dataset mà nhóm tìm thấy: 2 notebook nhiều vote nhất ở tab **Code** của trang Kaggle (tra ngày 26/11/2026, tab có 69 notebook) và một số repo/trang khác:
@@ -50,16 +48,15 @@ Các phân tích công khai trên cùng dataset mà nhóm tìm thấy: 2 noteboo
 1. **Luật bắt buộc ghi lương gần như nhân đôi tỉ lệ công bố:** 49.7% so với 22.5% (+27.2 điểm %). Trong cùng công ty vẫn +17.5 điểm %; luật "chỉ khi được hỏi" chỉ +4.3 điểm %.
 2. **Remote không bị trả thấp hơn:** thô +47%, nhưng với công việc tương đương còn khoảng **+13%** (+11 đến +14% ở mọi phương án, trong cùng công ty +12.6%).
 3. **⭐ Nghịch lý Simpson về quy mô công ty:** thô thì tập đoàn ≥ 10k nhân viên trả *thấp hơn* 5.5%; so cùng loại việc thì trả *cao hơn* 9.8% (đến +19% nếu bỏ công ty staffing). Ngành IT không có chênh lệch theo quy mô.
-4. **Lương khởi điểm cao ≠ tăng nhanh:** Mid-Senior ≈ 1.95× Entry; IT (×1.58) và Engineering (×1.52) thoải hơn thị trường, Consulting/Marketing dốc nhất.
+4. **Lương khởi điểm cao ≠ tăng nhanh:** Mid-Senior ≈ 1.95× Entry; IT (×1.58) và Engineering (×1.52) thoải hơn thị trường, Consulting/Marketing thuộc nhóm dốc nhất.
 5. **Remote thu hút ứng viên mạnh hơn công khai lương** (+5.7 so với +1.0 điểm % applies/views). **Mô hình Ridge ước lượng lương với MdAPE 19%** (MAE $25k, giảm 44% so với baseline); tiêu đề là yếu tố quan trọng nhất.
 
 ## Cấu trúc thư mục
 
 ```
-linkedin-jobs/
+PFDS-Final-Project/
 ├── README.md
-├── requirements.txt  # danh sách thư viện (cài bằng venv + pip)
-├── environment.yml   # cho ai dùng conda – cài đúng requirements.txt
+├── environment.yml # môi trường conda (Python + các thư viện cần cài)
 ├── LLM_USAGE.md
 ├── data/
 │   ├── raw/          # CSV gốc từ Kaggle (không commit)
@@ -75,30 +72,15 @@ linkedin-jobs/
 ```
 
 ## Cách chạy
+Cần cài Miniconda hoặc Anaconda. Mọi lệnh đều chạy từ thư mục gốc của project (trên Windows dùng **Anaconda Prompt**).
 
-Cần **Python ≥ 3.11** (kiểm tra bằng `python --version`). Mọi lệnh chạy từ thư mục gốc của project.
+### 1. Tạo môi trường conda
 
-### 1. Tạo môi trường ảo (venv) và cài thư viện
-
-**Windows (PowerShell):**
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-> Nếu PowerShell báo lỗi "running scripts is disabled", chạy một lần: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, hoặc dùng Command Prompt với lệnh `.venv\Scripts\activate.bat`.
-
-**macOS / Linux:**
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+conda env create -f environment.yml
+conda activate csc17104-linkedin
 ```
-
-Sau khi kích hoạt, đầu dòng lệnh có chữ `(.venv)`. Thư mục `.venv/` không được commit. Dùng **VS Code** thì chọn interpreter/kernel `.venv` khi mở notebook.
-
-> Ai dùng conda có thể thay bước này bằng `conda env create -f environment.yml` rồi `conda activate csc17104-linkedin` – file đó cài đúng các thư viện trong `requirements.txt`.
-
+Lệnh đầu chỉ cần chạy một lần; những lần sau chỉ cần `conda activate csc17104-linkedin`. Nếu dùng VS Code, khi mở notebook hãy chọn kernel `csc17104-linkedin`.
 ### 2. Tải dữ liệu vào `data/raw/`
 
 Tải `archive.zip` từ trang Kaggle (cần đăng nhập) rồi giải nén vào `data/raw/`:
@@ -110,13 +92,13 @@ Expand-Archive archive.zip -DestinationPath data/raw
 # macOS / Linux
 unzip archive.zip -d data/raw/
 ```
-Hoặc dùng Kaggle CLI (cần file API token `kaggle.json`): `pip install kaggle` rồi `kaggle datasets download -d arshkon/linkedin-job-postings -p data/raw --unzip`.
+Hoặc dùng Kaggle CLI có sẵn trong môi trường (cần file API token `kaggle.json`): `kaggle datasets download -d arshkon/linkedin-job-postings -p data/raw --unzip`.
 
 Sau bước này phải có: `data/raw/postings.csv`, `data/raw/companies/`, `data/raw/jobs/`, `data/raw/mappings/`.
 
 ### 3. Chạy notebook theo thứ tự
 
-Notebook 01 tạo `data/processed/postings_clean.parquet` cho notebook 02 và 03. Có thể mở từng notebook trong VS Code / JupyterLab (`jupyter lab`) và chạy hết, hoặc chạy từ dòng lệnh (khi venv đang bật):
+Notebook 01 tạo `data/processed/postings_clean.parquet` cho notebook 02 và 03. Có thể mở từng notebook trong VS Code / JupyterLab (`jupyter lab`) và chạy hết, hoặc chạy từ dòng lệnh (khi môi trường `csc17104-linkedin` đang bật):
 ```bash
 jupyter nbconvert --to notebook --execute --inplace notebooks/01_collection_exploration.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/02_analysis.ipynb

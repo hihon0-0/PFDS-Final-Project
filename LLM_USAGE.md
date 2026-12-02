@@ -21,7 +21,7 @@
 
 ## Chi tiết các lần dùng Claude Code – Hoàng Hùng Quân
 
-Mỗi ý ghi: vấn đề Quân đưa ra → phần đã sửa.
+Mỗi ý ghi: vấn đề em đưa ra → phần đã sửa.
 
 **23/11/2026**
 - Rà soát bài theo file yêu cầu của đề, đối chiếu các con số trong kết luận với output.
@@ -47,7 +47,7 @@ Mỗi ý ghi: vấn đề Quân đưa ra → phần đã sửa.
 
 **30/11–02/12/2026**
 - **Lỗi hiển thị dấu `$` trên GitHub** (chữ giữa hai dấu `$` bị hiện thành công thức toán): cách sửa đầu tiên bằng `\$` vẫn lỗi ở chỗ khác → đổi hẳn các số tiền sang dạng "24,308 USD" ở cả 3 notebook; kiểm tra bằng đúng phiên bản nbconvert mà GitHub dùng: không còn chỗ lỗi.
-- **Viết lại các đoạn khó hiểu** (Quân chỉ ra từng chỗ):
+- **Viết lại các đoạn khó hiểu** (em chỉ ra từng chỗ):
   - Notebook 02, Q5: cách xử lý `applies` bị thiếu; Phân tích 2 (so sánh trong nhóm con, kèm ví dụ); Phân tích 3 (kiểm tra độ vững, thêm Nhận xét); đổi tên các phép so sánh ("Tỷ lệ chuyển đổi thô", "So sánh thô" → "Tỉ lệ nộp đơn", "So trực tiếp (chưa chia nhóm)").
   - Notebook 02, Q4: Phân tích 3 (kiểm tra độ vững), thêm Nhận xét.
   - Notebook 02: đoạn "Ba công cụ dùng xuyên suốt" (bootstrap, so sánh trong nhóm con, kiểm định) viết lại kèm ví dụ.
